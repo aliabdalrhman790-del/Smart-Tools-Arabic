@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smartly Tools - أدواتي الذكية</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+margin:0;
+background:#f1f5f9;
+color:#172554;
+text-align:center;
+}
+header{
+background:#1e40af;
+color:white;
+padding:25px 10px;
+}
+header h1{margin:0 0 10px}
+button{
+background:#2563eb;
+color:white;
+border:0;
+padding:12px 20px;
+border-radius:8px;
+cursor:pointer;
+margin:5px;
+font-size:16px;
+}
+.container{
+max-width:650px;
+margin:20px auto;
+padding:10px;
+}
+.card{
+background:white;
+padding:20px;
+margin:15px 0;
+border-radius:12px;
+box-shadow:0 2px 10px #0001;
+}
+input{
+width:90%;
+padding:12px;
+margin:8px;
+border:1px solid #ccc;
+border-radius:7px;
+font-size:17px;
+}
+.result{
+font-weight:bold;
+color:#1d4ed8;
+margin-top:12px;
+}
+footer{
+background:#1e40af;
+color:white;
+padding:20px;
+margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1 id="title">أدواتي الذكية</h1>
+<p id="subtitle">أدوات مجانية وسهلة تساعدك في حياتك اليومية</p>
+<button onclick="changeLang()" id="lang">English</button>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2 id="percentTitle">حساب النسبة المئوية</h2>
+<input type="number" id="num1" placeholder="أدخل الرقم">
+<input type="number" id="num2" placeholder="أدخل النسبة">
+<button onclick="percentage()" id="calc1">احسب</button>
+<div class="result" id="result1"></div>
+</div>
+
+<div class="card">
+<h2 id="discountTitle">حساب الخصم</h2>
+<input type="number" id="price" placeholder="السعر الأصلي">
+<input type="number" id="discount" placeholder="نسبة الخصم %">
+<button onclick="discountCalc()" id="calc2">احسب السعر</button>
+<div class="result" id="result2"></div>
+</div>
+
+<div class="card">
+<h2 id="ageTitle">حساب العمر</h2>
+<input type="date" id="birth">
+<button onclick="ageCalc()" id="calc3">احسب عمري</button>
+<div class="result" id="result3"></div>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Smartly Tools - All Rights Reserved</p>
+</footer>
+
+<script>
+let english=false;
+
+function percentage(){
+let a=Number(document.getElementById("num1").value);
+let b=Number(document.getElementById("num2").value);
+if(!a){alert(english?"Enter a number":"أدخل الرقم الأول");return;}
+document.getElementById("result1").innerText=
+(a*b/100).toFixed(2);
+}
+
+function discountCalc(){
+let p=Number(document.getElementById("price").value);
+let d=Number(document.getElementById("discount").value);
+if(p<=0||d<0||d>100){
+alert(english?"Enter valid values":"أدخل بيانات صحيحة");
+return;
+}
+let finalPrice=p-(p*d/100);
+document.getElementById("result2").innerText=
+(english?"Final price: ":"السعر بعد الخصم: ")+finalPrice.toFixed(2);
+}
+
+function ageCalc(){
+let birth=document.getElementById("birth").value;
+if(!birth){alert(english?"Choose your birth date":"اختر تاريخ ميلادك");return;}
+let date=new Date(birth);
+let today=new Date();
+if(date>today){alert(english?"Invalid date":"تاريخ غير صحيح");return;}
+let age=today.getFullYear()-date.getFullYear();
+let m=today.getMonth()-date.getMonth();
+if(m<0||(m===0&&today.getDate()<date.getDate()))age--;
+document.getElementById("result3").innerText=
+(english?"Your age: ":"عمرك: ")+age;
+}
+
+function changeLang(){
+english=!english;
+document.documentElement.lang=english?"en":"ar";
+document.documentElement.dir=english?"ltr":"rtl";
+document.getElementById("title").innerText=english?"Smart Tools":"أدواتي الذكية";
+document.getElementById("subtitle").innerText=english?"Free and easy tools for everyday life":"أدوات مجانية وسهلة تساعدك في حياتك اليومية";
+document.getElementById("percentTitle").innerText=english?"Percentage Calculator":"حساب النسبة المئوية";
+document.getElementById("discountTitle").innerText=english?"Discount Calculator":"حساب الخصم";
+document.getElementById("ageTitle").innerText=english?"Age Calculator":"حساب العمر";
+document.getElementById("calc1").innerText=english?"Calculate":"احسب";
+document.getElementById("calc2").innerText=english?"Calculate Price":"احسب السعر";
+document.getElementById("calc3").innerText=english?"Calculate Age":"احسب عمري";
+document.getElementById("lang").innerText=english?"العربية":"English";
+document.getElementById("num1").placeholder=english?"Enter number":"أدخل الرقم";
+document.getElementById("num2").placeholder=english?"Enter percentage":"أدخل النسبة";
+document.getElementById("price").placeholder=english?"Original price":"السعر الأصلي";
+document.getElementById("discount").placeholder=english?"Discount percentage %":"نسبة الخصم %";
+}
+</script>
+
+</body>
+</html>
